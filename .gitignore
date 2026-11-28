@@ -1,0 +1,85 @@
+# Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.cxx/
+captures/
+
+# 备份/产物
+*.bak*
+*.orig
+*~
+*.apk
+*.tar.gz
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 本地敏感数据与工作目录(含 Cookie 登录态, 严禁提交)
+site_auth.json
+Download/*_work/
+workdir/
+keystore.properties
+*.keystore
+*.jks
+
+# 阶段备份(打补丁前快照, 不入库)
+*.pre_*
+backups/
+
+# 阶段备份目录(不入库)
+io.github.aixtin.nyral_bak_tablefix_*/
+
+# 拆分/打补丁备份快照(不入库)
+backups_*/
+backups_split_*/
+
+# 单文件备份快照(不入库)
+backup_strings_*
+backups_split_guide_*
+
+# 签名残留/调试截图/补丁脚本/通知分组备份(不入库)
+*.idsig
+drawer_timer*.png
+patch_*.py
+backup_notif_group_*/
+
+# release build logs
+build_release_*.log
+yral_check_*.png
+
+# 发布检查清单补充（2026-10-20）：日志/归档/密钥/环境文件/临时目录
+*.log
+*.tgz
+*.bundle
+*.key
+*.pem
+.env
+temp/
+scripts_archive/
+_patch/
+
+# 备份快照/临时补丁脚本(不入库)
+bak_*
+apply_*.py
+*_backup_*/
+
+# 模型分片(本地切分产物, 只用于上传 release 附件)
+models/bge/v1/parts/
+
+# 真机回归运行产物（含设备/会话痕迹，不入库）
+scripts/ui-regression/results-*/
+scripts/ui-regression/requests.jsonl
+scripts/ui-regression/mock_timeline.jsonl
+scripts/ui-regression/mock.pid
+scripts/ui-regression/mock.out
+# 布局回归基线按设备本地生成, 不入库
+scripts/ui-regression/layout_baseline_*.json
+__pycache__/
+
+# 本地压测产物
+sm-*/
