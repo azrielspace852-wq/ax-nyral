@@ -294,7 +294,6 @@
     <string name="appr_kb_dialog_msg">Ini adalah fitur eksperimental yang mengkonsumsi banyak token. Aktifkan?</string>
 
     <!-- ========== Pengaturan ========== -->
-    <string name="settings_title">Pengaturan</string>
     <string name="settings_group_conn">Koneksi</string>
     <string name="settings_ssh_config">Konfigurasi SSH</string>
     <string name="settings_ssh_config_sub">Target / manajemen kunci</string>
@@ -313,7 +312,6 @@
     <string name="settings_ai_persona">Persona AI</string>
     <string name="settings_ai_persona_sub">Nama AI · persona · avatar</string>
     <string name="settings_group_other">Lainnya</string>
-    <string name="settings_look">Tampilan</string>
     <string name="settings_ask_user">Klarifikasi Input</string>
     <string name="settings_ask_user_sub">Tanyakan sebelum bertindak saat permintaan ambigu</string>
     <string name="settings_log">Log Jalankan</string>
