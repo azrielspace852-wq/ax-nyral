@@ -899,8 +899,8 @@ class SettingsActivity : BaseActivity() {
                 LanguageManager.setLanguage(ctx, which)
                 recreate()
             }
-            setPositiveButton(getString(R.string.action_ok)) { _, _ -> }
-            setNegativeButton(getString(R.string.action_cancel)) { _, _ -> }
+            setPositiveButton(android.R.string.ok) { _, _ -> }
+            setNegativeButton(android.R.string.cancel) { _, _ -> }
         }.create().show()
     }
 
@@ -925,8 +925,8 @@ class SettingsActivity : BaseActivity() {
                 ThemeManager.setThemeMode(ctx, which)
                 recreate()
             }
-            setPositiveButton(getString(R.string.action_ok)) { _, _ -> }
-            setNegativeButton(getString(R.string.action_cancel)) { _, _ -> }
+            setPositiveButton(android.R.string.ok) { _, _ -> }
+            setNegativeButton(android.R.string.cancel) { _, _ -> }
         }.create().show()
     }
 
