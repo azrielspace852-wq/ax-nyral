@@ -26,7 +26,7 @@ open class BaseActivity : Activity() {
             overrideConfiguration.uiMode = when (mode) {
                 ThemeManager.MODE_LIGHT -> baseUiMode or Configuration.UI_MODE_NIGHT_NO
                 ThemeManager.MODE_DARK -> baseUiMode or Configuration.UI_MODE_NIGHT_YES
-                else -> baseUiMode or Configuration.UI_MODE_NIGHT_FOLLOW_SYSTEM // MODE_SYSTEM
+                else -> baseUiMode // MODE_SYSTEM (UI_MODE_NIGHT_FOLLOW_SYSTEM = 0)
             }
         }
         super.applyOverrideConfiguration(overrideConfiguration)
