@@ -977,4 +977,7 @@ For everyday chat experience</string>
     <!-- ========== Pengaturan ========== -->
     <string name="settings_language">Language</string>
     <string name="settings_theme">Theme</string>
+
+    <!-- ========== Sistem ========== -->
+    <string name="ma_sys_no_reply">No response received from the AI model.</string>
 </resources>

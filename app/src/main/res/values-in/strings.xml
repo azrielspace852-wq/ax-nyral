@@ -244,4 +244,7 @@
     <!-- ========== Aksesibilitas ========== -->
     <string name="accessibility_service_label">Layanan Aksesibilitas Nyral</string>
     <string name="accessibility_service_desc">Layanan ini membantu Nyral berinteraksi dengan aplikasi pihak ketiga untuk tujuan otomatisasi dan kontrol, sesuai dengan kebijakan privasi yang berlaku.</string>
+
+    <!-- ========== Sistem ========== -->
+    <string name="ma_sys_no_reply">Tidak ada respons yang diterima dari model AI.</string>
 </resources>
