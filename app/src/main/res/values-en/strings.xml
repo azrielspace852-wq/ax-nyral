@@ -977,8 +977,4 @@ For everyday chat experience</string>
     <!-- ========== Pengaturan ========== -->
     <string name="settings_language">Language</string>
     <string name="settings_theme">Theme</string>
-
-    <!-- ========== Appearance ========== -->
-    <string name="appr_22">Allow display over other apps</string>
-    <string name="appr_23">Terminal enabled</string>
 </resources>
