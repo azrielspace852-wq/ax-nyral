@@ -967,6 +967,9 @@ For everyday chat experience</string>
     <string name="donate_url">https://axion-hub.axn.cc.cd/donate</string>
     <string name="donate_optional">Donation is voluntary and not required</string>
 
+    <!-- ========== Aksesibilitas ========== -->
+    <string name="accessibility_service_label">Nyral Accessibility Service</string>
+
     <!-- ========== Bahasa ========== -->
     <string name="lang_title">Choose Language</string>
     <string name="lang_system">Follow System</string>
