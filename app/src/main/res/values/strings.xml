@@ -247,26 +247,4 @@
 
     <!-- ========== Sistem ========== -->
     <string name="ma_sys_no_reply">Tidak ada respons yang diterima dari model AI.</string>
-
-    <!-- ========== Tampilan ========== -->
-    <string name="settings_video_direct">Video Langsung</string>
-    <string name="appr_33">Aktif</string>
-    <string name="appr_34">Nonaktif</string>
-    <string name="settings_video_direct_on">Video langsung diaktifkan</string>
-    <string name="settings_video_direct_off">Video langsung dinonaktifkan</string>
-    <string name="appr_kb">Basis Pengetahuan</string>
-    <string name="settings_ask_user">Tanya Pengguna</string>
-    <string name="appr_25">Terminal Terapung</string>
-    <string name="appr_39">Pelacakan Aksi</string>
-    <string name="appr_crash">Laporan Crash</string>
-    <string name="appr_kb_dialog_title">Konfirmasi Basis Pengetahuan</string>
-    <string name="appr_kb_dialog_msg">Aktifkan basis pengetahuan eksperimental?</string>
-    <string name="dialog_cancel">Batal</string>
-    <string name="dialog_ok">OK</string>
-    <string name="appr_35">Perlu Izin</string>
-    <string name="appr_24">Terminal dimatikan</string>
-    <string name="appr_22">Izinkan tampilan di atas aplikasi lain</string>
-    <string name="appr_23">Terminal diaktifkan</string>
-    <string name="appr_31">Pilih Tema</string>
-    <string name="appr_30">Tema diubah ke %s</string>
 </resources>
