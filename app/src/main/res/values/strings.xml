@@ -247,4 +247,93 @@
 
     <!-- ========== Sistem ========== -->
     <string name="ma_sys_no_reply">Tidak ada respons yang diterima dari model AI.</string>
+
+    <!-- ========== Tampilan ========== -->
+    <string name="appr_01">Tampilan</string>
+    <string name="appr_02">Pengaturan Judul</string>
+    <string name="appr_03">Judul Beranda</string>
+    <string name="appr_04">Masukkan judul beranda (kosongkan untuk mengembalikan default Nyral)</string>
+    <string name="appr_05">Judul beranda · kosong = default · maks 20 karakter</string>
+    <string name="appr_06">Judul Sidebar</string>
+    <string name="appr_07">Masukkan judul sidebar (kosongkan untuk mengembalikan default Nyral)</string>
+    <string name="appr_08">Judul sidebar · kosong = default · maks 20 karakter</string>
+    <string name="appr_09">Catatan Sidebar</string>
+    <string name="appr_10">Masukkan catatan (kosongkan untuk mengembalikan default)</string>
+    <string name="appr_11">Catatan · kosong = default · maks 18 karakter</string>
+    <string name="appr_12">Simpan</string>
+    <string name="appr_13">Judul dan catatan tersimpan</string>
+    <string name="appr_14">Obrolan</string>
+    <string name="appr_15">Mode Obrolan</string>
+    <string name="appr_16">Avatar berdampingan · Rendering Markdown</string>
+    <string name="appr_17">Latar Belakang Obrolan</string>
+    <string name="appr_18">Preset gradien / gambar kustom</string>
+    <string name="appr_19">Terminal Terapung</string>
+    <string name="appr_20">Menampilkan status AI secara langsung · kiri atas · non-blokir</string>
+    <string name="appr_21">Memerlukan izin tampilan di atas aplikasi lain · hitam transparan pada teks putih</string>
+    <string name="appr_22">Memerlukan izin "Tampilkan di atas aplikasi lain" untuk mengaktifkan</string>
+    <string name="appr_23">Terminal terapung ditampilkan di kiri atas</string>
+    <string name="appr_24">Terminal terapung ditutup</string>
+    <string name="appr_25">Terminal Terapung AI</string>
+    <string name="appr_26">Tampilkan Markdown</string>
+    <string name="appr_27">Jawaban panjang diformat dengan daftar/tebal/tabel · off = teks polos</string>
+    <string name="appr_28">Tema</string>
+    <string name="appr_29">Tema</string>
+    <string name="appr_30">Saat ini: %1$s</string>
+    <string name="appr_31">Pilih Tema</string>
+    <string name="appr_32">Sakswitch Cepat</string>
+    <string name="appr_33">Aktif</string>
+    <string name="appr_34">Nonaktif</string>
+    <string name="appr_35">Memerlukan izin</string>
+    <string name="appr_36">Default</string>
+    <string name="appr_37">Preset Gradien</string>
+    <string name="appr_38">Gambar Kustom</string>
+    <string name="appr_39">Pelacakan Aksi</string>
+    <string name="appr_crash">Pelaporan Crash</string>
+    <string name="appr_kb">Basis Pengetahuan</string>
+    <string name="appr_kb_dialog_title">Aktifkan Basis Pengetahuan</string>
+    <string name="appr_kb_dialog_msg">Ini adalah fitur eksperimental yang mengkonsumsi banyak token. Aktifkan?</string>
+
+    <!-- ========== Pengaturan ========== -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_group_conn">Koneksi</string>
+    <string name="settings_ssh_config">Konfigurasi SSH</string>
+    <string name="settings_ssh_config_sub">Target / manajemen kunci</string>
+    <string name="settings_mcp">Layanan MCP</string>
+    <string name="settings_memory">Memori Jangka Panjang</string>
+    <string name="settings_memory_count">%1$d memori tersimpan</string>
+    <string name="settings_memory_index">Indeks Memori</string>
+    <string name="settings_group_model">Model API</string>
+    <string name="settings_model_config">Konfigurasi Model</string>
+    <string name="settings_model_current">Saat ini: %1$s · %2$s</string>
+    <string name="settings_mem_model">Model Asisten Memori</string>
+    <string name="settings_mem_model_sub">Ringkasan/indeks API · %1$s</string>
+    <string name="settings_group_look">Tampilan</string>
+    <string name="settings_look">Tampilan</string>
+    <string name="settings_look_sub">Judul beranda/sidebar · catatan · mode obrolan &amp; latar belakang</string>
+    <string name="settings_ai_persona">Persona AI</string>
+    <string name="settings_ai_persona_sub">Nama AI · persona · avatar</string>
+    <string name="settings_group_other">Lainnya</string>
+    <string name="settings_look">Tampilan</string>
+    <string name="settings_ask_user">Klarifikasi Input</string>
+    <string name="settings_ask_user_sub">Tanyakan sebelum bertindak saat permintaan ambigu</string>
+    <string name="settings_log">Log Jalankan</string>
+    <string name="settings_log_sub">Log utama / log asisten AI</string>
+    <string name="settings_upload_size">Batas Unggah</string>
+    <string name="settings_upload_size_sub">Batas lampiran · saat ini %1$d MB</string>
+    <string name="settings_video_direct">Kirim Video Langsung</string>
+    <string name="settings_video_direct_sub">Video ≤15MB dan ≤60s dikirim apa adanya ke model yang mendukung video · mengaktifkan mengabaikan batas</string>
+    <string name="settings_video_direct_on">Pengiriman video langsung aktif: batas ukuran/durasi diabaikan</string>
+    <string name="settings_video_direct_off">Mati: video dikirim dalam batas, jika tidak ekstraksi frame</string>
+    <string name="settings_token">Statistik Token</string>
+    <string name="settings_token_sub">Token kumulatif / permintaan</string>
+
+    <!-- ========== Attachment Labels ========== -->
+    <string name="att_label_video">Video</string>
+    <string name="att_label_live_video">Live Photo</string>
+    <string name="att_label_image">Gambar</string>
+    <string name="att_label_audio">Audio</string>
+
+    <!-- ========== Video Toasts ========== -->
+    <string name="toast_video_store_fail">Gagal menyimpan %1$s: %2$s</string>
+    <string name="toast_video_stored_lib">%1$s terlalu besar; disimpan di perpustakaan lampiran pribadi dan akan dikirim sebagai kartu indeks</string>
 </resources>
