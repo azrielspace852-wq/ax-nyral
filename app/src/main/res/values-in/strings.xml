@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ========== Aplikasi / Umum ========== -->
+    <string name="app_name">Nyral</string>
+    <string name="app_short_name">Nyral</string>
+
+    <!-- ========== Navigasi / Tab ========== -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_chat">Obrolan</string>
+    <string name="nav_memory">Memori</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="nav_about">Tentang</string>
+
+    <!-- ========== Aksi Umum ========== -->
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_send">Kirim</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_ok">OK</string>
+    <string name="action_yes">Ya</string>
+    <string name="action_no">Tidak</string>
+    <string name="action_skip">Lewati</string>
+    <string name="action_next">Selanjutnya</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_continue">Lanjutkan</string>
+    <string name="action_apply">Terapkan</string>
+    <string name="action_reset">Setel Ulang</string>
+    <string name="action_refresh">Segarkan</string>
+    <string name="action_search">Cari</string>
+    <string name="action_share">Bagikan</string>
+    <string name="action_copy">Salin</string>
+    <string name="action_paste">Tempel</string>
+    <string name="action_done">Selesai</string>
+
+    <!-- ========== Status / Pesan ========== -->
+    <string name="status_loading">Memuat…</string>
+    <string name="status_saving">Menyimpan…</string>
+    <string name="status_deleting">Menghapus…</string>
+    <string name="status_connecting">Menghubungkan…</string>
+    <string name="status_connected">Terhubung</string>
+    <string name="status_disconnected">Terputus</string>
+    <string name="status_success">Berhasil</string>
+    <string name="status_error">Terjadi kesalahan</string>
+    <string name="status_warning">Peringatan</string>
+    <string name="status_info">Informasi</string>
+    <string name="msg_no_data">Tidak ada data</string>
+    <string name="msg_empty">Kosong</string>
+    <string name="msg_try_again">Coba lagi</string>
+    <string name="msg_network_error">Kesalahan jaringan</string>
+    <string name="msg_server_error">Kesalahan server</string>
+    <string name="msg_unknown_error">Kesalahan tidak diketahui</string>
+
+    <!-- ========== Pengaturan Umum ========== -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_general">Umum</string>
+    <string name="settings_appearance">Tampilan</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_notification">Notifikasi</string>
+    <string name="settings_privacy">Privasi</string>
+    <string name="settings_about">Tentang Aplikasi</string>
+    <string name="settings_terms">Syarat &amp; Ketentuan</string>
+    <string name="settings_privacy_policy">Kebijakan Privasi</string>
+    <string name="settings_donate">Donasi</string>
+    <string name="settings_version">Versi</string>
+    <string name="settings_build">Build</string>
+
+    <!-- ========== Bahasa ========== -->
+    <string name="lang_title">Pilih Bahasa</string>
+    <string name="lang_system">Sistem (ikut perangkat)</string>
+    <string name="lang_indonesia">Indonesia</string>
+    <string name="lang_english">English</string>
+    <string name="lang_changed">Bahasa telah diperbarui</string>
+
+    <!-- ========== Tema ========== -->
+    <string name="theme_title">Pilih Tema</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="theme_system">Sistem</string>
+
+    <!-- ========== Donasi ========== -->
+    <string name="donate_title">Donasi</string>
+    <string name="donate_message">Give a generous donation to buy coffee from the developer</string>
+    <string name="donate_button">Donasi Sekarang</string>
+    <string name="donate_close">Tutup</string>
+    <string name="donate_later">Nanti</string>
+    <string name="donate_first_launch">Terima kasih telah menggunakan Nyral! Jika Anda menyukai aplikasi ini, pertimbangkan untuk memberikan donasi sukarela kepada pengembang.</string>
+    <string name="donate_periodic">Apakah Anda ingin mendukung pengembang Nyral dengan donasi sukarela?</string>
+    <string name="donate_url">https://axion-hub.axn.cc.cd/donate</string>
+    <string name="donate_optional">Donasi bersifat sukarela dan tidak wajib</string>
+
+    <!-- ========== Obrolan ========== -->
+    <string name="chat_title">Obrolan</string>
+    <string name="chat_new">Obrolan Baru</string>
+    <string name="chat_send_message">Ketik pesan…</string>
+    <string name="chat_sending">Mengirim…</string>
+    <string name="chat_no_messages">Belum ada pesan</string>
+    <string name="chat_history">Riwayat Obrolan</string>
+    <string name="chat_delete_confirm">Hapus obrolan ini?</string>
+    <string name="chat_clear_all">Hapus Semua</string>
+    <string name="chat_export">Ekspor</string>
+    <string name="chat_import">Impor</string>
+
+    <!-- ========== Memori ========== -->
+    <string name="memory_title">Memori</string>
+    <string name="memory_add">Tambah Memori</string>
+    <string name="memory_search">Cari memori…</string>
+    <string name="memory_empty">Tidak ada memori tersimpan</string>
+    <string name="memory_saved">Memori tersimpan</string>
+    <string name="memory_deleted">Memori dihapus</string>
+
+    <!-- ========== Tentang ========== -->
+    <string name="about_title">Tentang Nyral</string>
+    <string name="about_description">Aplikasi obrolan AI modern dengan dukungan multi-bahasa dan tema gelap/terang.</string>
+    <string name="about_developer">Pengembang</string>
+    <string name="about_license">Lisensi</string>
+    <string name="about_license_proprietary">EULA Proprietary</string>
+    <string name="about_closed_source">Source code tidak dipublikasikan (closed-source)</string>
+    <string name="about_free">Aplikasi sepenuhnya gratis</string>
+    <string name="about_version">Versi Aplikasi</string>
+
+    <!-- ========== Syarat &amp; Ketentuan ========== -->
+    <string name="terms_title">Syarat &amp; Ketentuan</string>
+    <string name="terms_intro">Selamat datang di Nyral. Dengan menggunakan aplikasi ini, Anda setuju dengan syarat berikut.</string>
+    <string name="terms_free">Aplikasi ini tetap sepenuhnya gratis untuk digunakan.</string>
+    <string name="terms_closed_source">Source code tidak akan dipublikasikan lagi (closed-source).</string>
+    <string name="terms_donation">Donasi bersifat sukarela (seikhlasnya), bukan sistem langganan.</string>
+    <string name="terms_no_warranty">Aplikasi disediakan "sebagaimana adanya" tanpa jaminan apapun.</string>
+    <string name="terms_liability">Pengembang tidak bertanggung jawab atas kerusakan atau kerugian yang timbul dari penggunaan aplikasi ini.</string>
+    <string name="terms_privacy">Privasi Anda dihormati. Data pribadi tidak dibagikan tanpa persetujuan Anda.</string>
+    <string name="terms_accept">Saya setuju dengan Syarat &amp; Ketentuan</string>
+
+    <!-- ========== Kebijakan Privasi ========== -->
+    <string name="privacy_title">Kebijakan Privasi</string>
+    <string name="privacy_intro">Kebijakan privasi ini menjelaskan bagaimana Nyral mengelola data Anda.</string>
+    <string name="privacy_data_collection">Kami tidak mengumpulkan data pribadi tanpa persetujuan Anda.</string>
+    <string name="privacy_data_sharing">Data Anda tidak dibagikan kepada pihak ketiga.</string>
+    <string name="privacy_data_storage">Data disimpan secara lokal di perangkat Anda.</string>
+    <string name="privacy_contact">Hubungi kami untuk pertanyaan privasi.</string>
+
+    <!-- ========== Pemberitahuan ========== -->
+    <string name="notif_title">Notifikasi</string>
+    <string name="notif_enabled">Notifikasi diaktifkan</string>
+    <string name="notif_disabled">Notifikasi dinonaktifkan</string>
+    <string name="notif_new_message">Pesan baru</string>
+    <string name="notif_reminder">Pengingat</string>
+
+    <!-- ========== Kesalahan ========== -->
+    <string name="err_permission">Izin diperlukan</string>
+    <string name="err_storage">Akses penyimpanan gagal</string>
+    <string name="err_camera">Akses kamera gagal</string>
+    <string name="err_microphone">Akses mikrofon gagal</string>
+    <string name="err_internet">Koneksi internet diperlukan</string>
+    <string name="err_file_not_found">File tidak ditemukan</string>
+    <string name="err_invalid_format">Format tidak valid</string>
+    <string name="err_try_again_later">Coba lagi nanti</string>
+
+    <!-- ========== Waktu &amp; Tanggal ========== -->
+    <string name="time_today">Hari ini</string>
+    <string name="time_yesterday">Kemarin</string>
+    <string name="time_just_now">Baru saja</string>
+    <string name="time_minutes_ago">%d menit yang lalu</string>
+    <string name="time_hours_ago">%d jam yang lalu</string>
+    <string name="time_days_ago">%d hari yang lalu</string>
+
+    <!-- ========== Konfirmasi ========== -->
+    <string name="confirm_delete_title">Konfirmasi Hapus</string>
+    <string name="confirm_delete_msg">Anda yakin ingin menghapus item ini?</string>
+    <string name="confirm_logout_title">Keluar</string>
+    <string name="confirm_logout_msg">Anda yakin ingin keluar?</string>
+
+    <!-- ========== Pencarian ========== -->
+    <string name="search_hint">Ketik untuk mencari…</string>
+    <string name="search_no_results">Tidak ada hasil ditemukan</string>
+    <string name="search_clear">Hapus pencarian</string>
+
+    <!-- ========== File ========== -->
+    <string name="file_title">File</string>
+    <string name="file_select">Pilih File</string>
+    <string name="file_upload">Unggah</string>
+    <string name="file_download">Unduh</string>
+    <string name="file_size">Ukuran File</string>
+    <string name="file_type">Tipe File</string>
+    <string name="file_name">Nama File</string>
+
+    <!-- ========== Akun / Profil ========== -->
+    <string name="profile_title">Profil</string>
+    <string name="profile_name">Nama</string>
+    <string name="profile_email">Email</string>
+    <string name="profile_avatar">Avatar</string>
+    <string name="profile_edit">Edit Profil</string>
+    <string name="profile_save">Simpan Profil</string>
+
+    <!-- ========== Pembaruan ========== -->
+    <string name="update_title">Pembaruan</string>
+    <string name="update_available">Pembaruan tersedia</string>
+    <string name="update_up_to_date">Anda menggunakan versi terbaru</string>
+    <string name="update_checking">Memeriksa pembaruan…</string>
+    <string name="update_download_now">Unduh Sekarang</string>
+    <string name="update_later">Nanti</string>
+
+    <!-- ========== Bantuan ========== -->
+    <string name="help_title">Bantuan &amp; Dukungan</string>
+    <string name="help_faq">Pertanyaan Umum (FAQ)</string>
+    <string name="help_contact">Hubungi Dukungan</string>
+    <string name="help_feedback">Masukan &amp; Umpan Balik</string>
+
+    <!-- ========== Login / Masuk ========== -->
+    <string name="login_title">Masuk</string>
+    <string name="login_welcome">Selamat datang kembali</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Kata Sandi</string>
+    <string name="login_button">Masuk</string>
+    <string name="login_register">Daftar Akun Baru</string>
+    <string name="login_forgot_password">Lupa Kata Sandi?</string>
+    <string name="login_success">Berhasil masuk</string>
+    <string name="login_failed">Gagal masuk</string>
+
+    <!-- ========== Daftar / Register ========== -->
+    <string name="register_title">Daftar</string>
+    <string name="register_create_account">Buat Akun Baru</string>
+    <string name="register_confirm_password">Konfirmasi Kata Sandi</string>
+    <string name="register_button">Daftar</string>
+    <string name="register_have_account">Sudah punya akun? Masuk</string>
+    <string name="register_success">Akun berhasil dibuat</string>
+    <string name="register_failed">Gagal membuat akun</string>
+
+    <!-- ========== Lainnya ========== -->
+    <string name="misc_loading">Memuat, mohon tunggu…</string>
+    <string name="misc_no_internet">Tidak ada koneksi internet</string>
+    <string name="misc_something_wrong">Terjadi sesuatu yang salah</string>
+    <string name="misc_please_wait">Mohon tunggu…</string>
+    <string name="misc_thank_you">Terima kasih</string>
+    <string name="misc_welcome">Selamat datang</string>
+    <string name="misc_goodbye">Sampai jumpa</string>
+
+    <!-- ========== Syarat &amp; Ketentuan / Disclaimer ========== -->
+    <string name="agr_got_it">Paham</string>
+    <string name="agr_disclaimer" formatted="false">Aplikasi Nyral adalah agen Android pribadi yang dikembangkan oleh pengembang individu, untuk pembelajaran, penelitian, dan pertukaran teknis saja, dan tidak merupakan komitmen produk formal.\n\nI. Pernyataan Tanpa Jaminan\n\nAplikasi ini disediakan "sebagaimana adanya" tanpa jaminan apapun, baik tersurat maupun tersirat, termasuk namun tidak terbatas pada jaminan kelayakan untuk diperjualbelikan, kesesuaian untuk tujuan tertentu, non-pelanggaran hak pihak ketiga, operasi stabil, atau integritas data. Pengembang tidak bertanggung jawab atas kerugian langsung atau tidak langsung yang timbul dari penggunaan aplikasi ini.\n\nII. Pengungkapan Data dan API (Penting)\n\n1. Aplikasi ini tidak menyertakan model lokal. Semua obrolan disajikan melalui API penyedia AI pihak ketiga (mis. endpoint kompatibel OpenAI) yang Anda konfigurasi sendiri.\n\n2. Konten yang Anda kirim dalam obrolan, beserta konteks terlampir (seperti hasil pengambilan memori, parameter pemanggilan alat, cuplikan berkas), akan dikirim melalui jaringan ke penyedia model yang Anda konfigurasi untuk diproses; data tidak disimpan hanya di perangkat Anda.\n\n3. Pemrosesan, penyimpanan, dan kepatuhan atas data di atas mengikuti ketentuan layanan dan kebijakan privasi milik penyedia sendiri dan tidak terkait dengan pengembang. Silakan baca dan konfirmasi perjanjian penyedia sebelum mengonfigurasi API.\n\n4. Untuk data sensitif seperti isi berkas, informasi SSH jarak jauh, privasi pribadi, dan kredensial akun, sadari sepenuhnya sebelum mengirimnya karena mereka akan melewuti saluran model yang Anda tentukan; pilih model dan konfigurasi dengan hati-hati.\n\nIII. Risiko Operasi Jarak Jauh dan Sistem\n\nAplikasi ini mungkin mencakup kemampuan seperti koneksi SSH jarak jauh, baca/tulis berkas, dan debug sistem (root/adb). Operasi semacam ini dapat menyebabkan konsekuensi yang tidak dapat diramal terhadap perangkat, server jarak jauh, atau data yang ada padanya (termasuk namun tidak terbatas pada kehilangan data, gangguan layanan, atau kerusakan perangkat). Anda sepenuhnya bertanggung jawab atas semua operasi jarak jauh dan tingkat sistem; harap menilai risiko sendiri dan simpan cadangan.\n\nIV. Batasan Tanggung Jawab\n\nPengembang tidak memberikan jaminan mengenai ketersediaan, keamanan, atau kepatuhan penyedia pihak ketiga, dan tidak bertanggung jawab atas kerugian yang disebabkan oleh jaringan, output model, atau kegagalan layanan pihak ketiga. Konsekuensi yang timbul dari pelanggaran hukum, ketentuan penyedia, atau hak orang lain ditanggung oleh Anda.\n\nV. Perubahan\n\nPengembang berhak mengubah pernyataan ini kapan saja. Perubahan berlaku sejak tanggal pembaruan; penggunaan aplikasi ini yang berlanjut berarti penerimaan versi terbaru.\n\nVI. Lisensi dan Kode Sumber\n\nAplikasi ini tetap sepenuhnya gratis untuk digunakan. Namun, kode sumber tidak akan dipublikasikan lagi (closed-source) dan dilindungi oleh EULA Proprietary. Donasi bersifat sukarela dan tidak merupakan sistem langganan.</string>
+    <string name="agr_privacy" formatted="false">Aplikasi ini mengikuti prinsip "pengumpulan minimal": aplikasi itu sendiri tidak mengumpulkan, menyimpan, menganalisis, atau membagikan data yang terkait langsung dengan identitas pribadi Anda. Rekam penggunaan Anda disimpan hanya di perangkat Anda secara default.\n\nI. Pengumpulan Data\n\n1. Pengembang tidak mengumpulkan informasi pribadi apa pun, pengidentifikasi perangkat, IMEI, lokasi, kontak, panggilan, SMS, dll.\n\n2. Tidak ada SDK analitik, iklan, atau pelacakan yang terintegrasi.\n\n3. Status login, konfigurasi, dan memori dalam aplikasi dikelola dan dioperasikan oleh Anda.\n\nII. Aliran Data (Penting)\n\n1. API model yang Anda konfigurasi dan aktifkan: konten obrolan dan konteks terlampir (termasuk hasil pengambilan memori, parameter pemanggilan alat, cuplikan berkas) dikirim melalui jaringan ke penyedia model pihak ketiga yang Anda konfigurasi, tunduk pada kebijakan privasi milik penyedia tersebut.\n\n2. Dalam kebijakan ini, "pihak ketiga" berarti penyedia layanan eksternal selain pengembang aplikasi ini. Kecuali saluran yang Anda konfigurasi secara proaktif di atas, aplikasi ini tidak mentransmisikan data Anda ke pihak ketiga; satu-satunya data yang ditransmisikan ke server milik pengembang adalah laporan crash anonim yang dijelaskan di Bagian IV, yang berisi data teknis saja dan tidak ada informasi yang dapat mengidentifikasi pribadi.\n\nIII. Konten yang Disimpan Secara Lokal\n\nKonten berikut disimpan hanya di perangkat untuk memastikan obrolan berkelanjutan dan fungsionalitas dasar:\n\n1. Riwayat obrolan dan isi database memori.\n\n2. Konfigurasi koneksi seperti model dan SSH (termasuk alamat, token, kunci yang Anda isi sendiri).\n\n3. Log runtime aplikasi.\n\nIV. Pelaporan Crash (diaktifkan secara default, dapat dinonaktifkan kapan saja)\n\n1. Untuk membantu menemukan dan memperbaiki crash, aplikasi menulis log lokal ketika crash / ANR / keluar tanpa alasan terjadi, dan mengunggahnya secara anonim melalui HTTPS pada cold start berikutnya ke server milik pengembang; payload berisi hanya model perangkat, versi Android, stack crash, dan 30 baris log runtime terbaru, tidak pernah berisi konten obrolan, informasi akun, atau data yang dapat mengidentifikasi pribadi apa pun.\n\n2. Sebagai penerima, pengembang hanya memproses data teknis anonim di atas, yang tidak melibatkan informasi yang dapat mengidentifikasi pribadi dan tidak bertentangan dengan komitmen "tidak mengumpulkan informasi pribadi / tidak mentransmisikan data pribadi ke pihak ketiga" di Bagian I dan II; digunakan solely untuk diagnosis dan perbaikan crash.\n\n3. Fitur ini diaktifkan secara default; Anda dapat menyalakannya atau mematikannya kapan saja di Pengaturan Tampilan → Sakswitch Cepat → Pelaporan Crash.</string>
+</resources>

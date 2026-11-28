@@ -1,0 +1,374 @@
+package io.github.aixtin.nyral
+
+import android.view.View
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+
+/**
+ * 流式 UI 桥: 从 ChatFlowController 抽出的"流式行创建 + LocalEngine 流式回调簇"。
+ * 2026-10-03 行为等价搬迁, 不改任何逻辑。
+ * 职责:
+ *  - prepareStreamingRow: 创建 Streaming 占位行并挂载 AiBubbleHolder 气泡盒(须在 UI 协程中调用)
+ *  - createCallback: 构造 LocalEngine.Callback(思考/工具/正文增量/收尾/错误全分支), epoch 用于代际校验;
+ *    思考/正文增量走 16ms 合帧(2026-11-06), 收拢类事件(思考结束/工具/收尾/出错)先排空缓冲再继续
+ * 回调内仍通过 activity. 访问宿主成员完成 UI 副作用与落库收尾。
+ */
+/** 合帧窗口(ms): 与屏幕刷新帧对齐, 高频 delta 的 UI 侧工作量按帧封顶 */
+private const val FLUSH_FRAME_MS = 16L
+
+internal class StreamUiBridge(
+    private val activity: MainActivity,
+    private val session: ChatSessionState,
+    private val uiScope: CoroutineScope,
+) {
+    /** 本轮工具调用轨迹(name to argJSON), 供知识库沉淀解析 PDF 引用页快照; 每轮 new 实例天然清零 */
+    private val toolTrace = java.util.Collections.synchronizedList(mutableListOf<Pair<String, String>>())
+
+    // ===== delta 合帧(2026-11-06): 思考/正文增量按 16ms 窗口合并后单次分发 =====
+    // 高频流式下每 token 一次协程启动 + 重复 UI 副作用是弱机卡顿源; 引擎只写缓冲,
+    // 主线程消费者每帧至多处理一次, token 率再高 UI 侧工作量也封顶(每秒至多 60 帧)。
+    private val pendingThinking = StringBuilder()
+    private val pendingContent = StringBuilder()
+    private val bufLock = Any()
+    private val uiHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    @Volatile private var flushScheduled = false
+
+    /** 取走并清空缓冲(思考, 正文) */
+    private fun takeBuffers(): Pair<String?, String?> = synchronized(bufLock) {
+        takeBuf(pendingThinking) to takeBuf(pendingContent)
+    }
+
+    private fun takeBuf(sb: StringBuilder): String? =
+        if (sb.isEmpty()) null else sb.toString().also { sb.setLength(0) }
+
+    /** 一批增量交给 holder: 正文掩码/阶段推进与旧逐 token 路径语义等价, 仅合并执行 */
+    private fun dispatch(holder: AiBubbleHolder, think: String?, content: String?) {
+        think?.let { holder.appendThinking(it) }
+        if (content != null && !LocalEngine.cancelRequested) {
+            val body = activity.sanitizeEmojiMarks(content)
+            // 正文块开始(首个 token): 阶段推进, 正文默认停滚(视口停留, 一键到底按钮接管)
+            if (session.aiStage != ChatSessionState.AI_STAGE_CONTENT) {
+                session.setAiStage(ChatSessionState.AI_STAGE_CONTENT)
+                session.setContentFollow(false)
+                activity.updateJumpFab()
+            }
+            holder.appendContent(body)
+            // 正文阶段停滚: FAB 显隐随内容增长刷新(无滚动帧, onScrolled 兜底覆盖不到)
+            if (session.aiStage == ChatSessionState.AI_STAGE_CONTENT && !session.contentFollow) {
+                activity.updateJumpFab()
+            }
+        }
+        // 2026-11-06: 思考/正文任一增量后把 holder 快照同步进 messages 草稿条(纯内存, 500ms 节流)
+        activity.syncStreamingDraft(holder)
+    }
+
+    private fun scheduleFlush(epoch: Long, holder: AiBubbleHolder) {
+        if (flushScheduled) return
+        flushScheduled = true
+        uiHandler.postDelayed({
+            flushScheduled = false
+            if (!session.isCurrent(epoch)) return@postDelayed   // 迟到帧: 缓冲随 take 原地丢弃
+            val (t, c) = takeBuffers()
+            dispatch(holder, t, c)
+        }, FLUSH_FRAME_MS)
+    }
+
+    /** 收拢类事件(思考结束/工具/收尾/出错)先于 16ms 帧到达时, 主线程内先排空缓冲再继续,
+     *  思考尾巴字数/正文增量不丢不迟到 */
+    private fun drain(holder: AiBubbleHolder, epoch: Long) {
+        val (t, c) = takeBuffers()
+        if (!session.isCurrent(epoch)) return
+        dispatch(holder, t, c)
+    }
+    /** 创建流式占位行: 新增 Streaming 占位行(回收传送带末位), AiBubbleHolder 气泡盒挂到该行 item 容器 */
+    fun prepareStreamingRow(holder: AiBubbleHolder) {
+        // 流式行: 新增 Streaming 占位行(回收传送带末位), AiBubbleHolder 气泡盒挂到该行 item 容器
+        val row = ChatRow.Streaming(activity.nextTempRowId(), holder)
+        session.attachStreaming(row)
+        activity.chatAdapter.add(row) { activity.scrollToBottom(true) }
+        val box = holder.createStreamingBox()
+        row.bubbleBox = box
+        activity.chatAdapter.attachStreaming(activity.chatRows.size - 1)
+        holder.showLoading()
+    }
+
+    /** 构造流式回调簇(思考/工具/正文/收尾/错误); epoch 用于代际校验 */
+    fun createCallback(epoch: Long, holder: AiBubbleHolder): LocalEngine.Callback = object : LocalEngine.Callback {
+            override fun onThinkingStart() {
+                LogStore.i(LogStore.MAIN, "开始思考")
+                activity.debugSseSink?.invoke("thinking_start", "")
+                uiScope.launch {
+                    if (!session.isCurrent(epoch)) return@launch
+                    session.setAiStage(1)
+                    activity.updateJumpFab()
+                    TaskService.updateStage(activity, activity.getString(R.string.ts_stage_thinking))
+                    AITerminal.push("thinking", "开始思考…")
+                    holder.showThinking()
+                }
+            }
+            override fun onThinkingDelta(text: String) {
+                activity.debugSseSink?.invoke("thinking", text)
+                synchronized(bufLock) { pendingThinking.append(text) }
+                scheduleFlush(epoch, holder)
+            }
+            override fun onThinkingEnd() {
+                AITerminal.push("thinking", "思考结束，进入作答")
+                activity.debugSseSink?.invoke("thinking_end", "")
+                uiScope.launch {
+                    if (!session.isCurrent(epoch)) return@launch
+                    drain(holder, epoch)   // 先排空排队中的思考增量, 尾巴字数不丢
+                    holder.collapseThinking()
+                }
+            }
+            override fun onToolPending(name: String, bytes: Int) {
+                // P2-1: 参数生成期进度, 只更新等待行文案, 不动时间线
+                ChatProbe.onPending(name, bytes)
+                activity.debugSseSink?.invoke("tool_pending", "$name|$bytes")
+                uiScope.launch {
+                    if (!session.isCurrent(epoch)) return@launch
+                    holder.showToolPending(name, bytes)
+                }
+            }
+            override fun onWaiting(elapsedSec: Int) {
+                // 上游只发心跳/空帧时的进度提示(2026-11-15): 只进日志与 AI 终端,
+                // 不写正文/思考区, 避免等待文案落库污染上下文
+                LogStore.w(LogStore.MAIN, "上游静默等待 ${elapsedSec}s(已收字节但无有效增量)")
+                AITerminal.push("waiting", "已等待上游 ${elapsedSec}s")
+                activity.debugSseSink?.invoke("waiting", elapsedSec.toString())
+            }
+            override fun onTool(name: String, arg: String) {
+                toolTrace.add(name to arg)
+                LogStore.i(LogStore.MAIN, "调用工具: $name")
+                activity.debugSseSink?.invoke("tool", "$name|$arg")
+                uiScope.launch {
+                    if (!session.isCurrent(epoch)) return@launch
+                    drain(holder, epoch)   // 工具收拢前先上屏排队中的思考/正文增量
+                    session.setAiStage(2)
+                    activity.updateJumpFab()
+                    TaskService.updateStage(activity, activity.getString(R.string.ts_stage_tool))
+                    AITerminal.push("tool", "$name $arg")
+                    holder.showTool(name, arg)
+                    // 进入工具调用即表示本段思考已结束: 折叠思考区, 避免一直停在"思考中"
+                    holder.collapseThinking()
+                }
+            }
+            override fun onToolResult(name: String, result: String) {
+                LogStore.i(LogStore.MAIN, "工具结果: $name")
+                AITerminal.push("tool_result", "$name → ${result.trim()}")
+                activity.debugSseSink?.invoke("tool_result", "$name|$result")
+                uiScope.launch { if (!session.isCurrent(epoch)) return@launch; holder.setToolResult(name, result) }
+            }
+            override fun onDelta(text: String) {
+                // 2026-10-31: 停止后连接虽已断, 但已排队的 token 仍会到达; 取消态一律丢弃, 不渲染
+                if (LocalEngine.cancelRequested) return
+                android.util.Log.i("Nyral", "onDelta len=${text.length} (M6 脱敏)")
+                AITerminal.push("delta", text)
+                activity.debugSseSink?.invoke("delta", text)
+                synchronized(bufLock) { pendingContent.append(text) }
+                scheduleFlush(epoch, holder)
+            }
+            override fun onDone(reply: String) {
+                android.util.Log.i("Nyral", "onDone len=${reply.length}")
+                ChatProbe.onFinish("", LocalEngine.cancelRequested, reply)
+                // 取消原因分型(2026-11-15): 用户手点停止/切会话/上游超时此前共用"用户停止输出",
+                // 排障时无法区分"用户点的"还是"上游卡死后自动收的"
+                val reason = LocalEngine.cancelReason
+                if (LocalEngine.cancelRequested) {
+                    val label = when (reason) {
+                        LocalEngine.CancelReason.SESSION_SWITCH -> "切会话取消进行中请求"
+                        LocalEngine.CancelReason.STALL_TIMEOUT -> "上游超时自动收口"
+                        else -> "用户停止输出"
+                    }
+                    LogStore.w(LogStore.MAIN, "$label len=${reply.length}")
+                    AITerminal.push("stop", label)
+                } else {
+                    LogStore.i(LogStore.MAIN, "回复完成 len=${reply.length} 会话=${activity.replySessionId}")
+                    AITerminal.push("done", "回复完成 len=${reply.length}")
+                }
+                uiScope.launch {
+                    // 代际校验(阶段2): 切会话/新请求已接管, 迟到回调直接丢弃, 不碰 holder/不写库/不动状态
+                    if (!session.isCurrent(epoch)) return@launch
+                    drain(holder, epoch)   // 收尾前排空合帧缓冲: 排队中的思考/正文增量先上屏
+                    // 2026-11-06: onStop/onDestroy 可能已落过草稿条, 先摘掉再由下面的正常路径写完整回复
+                    // 本轮检索来源摘要(甲方案: 仅内存) RECALLSRC_V1
+                    val roundSrc: String? = MemoryTools.takeRound().let { rs ->
+                        if (rs.isEmpty()) null else {
+                            val top = rs.maxOf { it.score }
+                            val hasVec = rs.any { !it.keywordOnly }
+                            "来源 · 本轮命中 " + rs.size + " 条记忆" +
+                                (if (hasVec) "（最高相关度 " + String.format(java.util.Locale.US, "%.2f", top) + "）" else "（关键词匹配）")
+                        }
+                    }
+                    activity.activeRecallSource = roundSrc
+                    val _rsKey = (activity.messages.size - 1).coerceAtLeast(0).toLong()
+                    activity.activeRecallSrcSeq = _rsKey
+                    roundSrc?.let { activity.recallSourceBySeq[_rsKey] = it }
+                    LogStore.i(LogStore.MEM, "[recallsrc] put key=" + activity.messages.size + " src=" + (roundSrc ?: "null")) // RECALLSRC_DBG
+                    activity.discardStreamingDraft()
+                    session.setAiStage(0)
+                    session.setContentFollow(false)
+                    activity.updateJumpFab()
+                    // 阶段4 增量落库索引: 正文首条在 messages 中的位置(写回 rendered 用);
+                    // 声明在最外层供 finishContent 后写回使用; 取消/无正文保持 -1 不写
+                    var contentIdx = -1
+                    var replyPartCount = 0   // 本轮新增 AI 行数: 收尾 scrollAnswerFinish 定位回答开头用
+                    if (LocalEngine.cancelRequested) {
+                        // 方案B(2026-10-31 拍板): 停止保留现场。
+                        // 引擎已把"跨轮累计 + 本轮已流式产出"的正文随 onDone 带回; 有内容则落库并打
+                        // 〔已中断〕标记(切会话/重启可复看, 可复制, 可据此续跑), 避免"停止后内容凭空消失";
+                        // 真正零输出(如刚开始就停)仍不落库, 防止每次误点停止都产生空气泡。
+                        val keep = reply.trim()
+                        // 标记分型: 上游超时要让用户看出"不是我点的停止", 也提示可重试
+                        val mark = if (reason == LocalEngine.CancelReason.STALL_TIMEOUT) {
+                            "\n\n〔已中断：上游超时未响应〕"
+                        } else {
+                            "\n\n〔已中断〕"
+                        }
+                        if (keep.isNotEmpty()) {
+                            // fix(2026-11-16): 停止/超时收口时"未换行的残余正文"是由引擎在断链后经 onDelta 补发的,
+                            // 而 onDelta / dispatch 都带取消门禁(见 :163 与 :47) —— 引擎侧已把它并入 reply,
+                            // UI 侧却被丢掉, 于是"落库正文有尾巴、气泡里没有", 且 rendered 快照写回后会永久缺这段。
+                            // 这里按"已渲染前缀"做一次差值补写, 让气泡与落库正文一致;
+                            // 前缀对不上(被表情掩码/换行归一化过)则放弃, 宁缺不错。
+                            val visible = holder.contentSnapshot().trim()
+                            missingTail(keep, visible)?.let { tail ->
+                                android.util.Log.i("Nyral", "收口补写未渲染尾巴 len=${tail.length}")
+                                holder.appendContent(tail)
+                            }
+                            holder.appendContent(mark)
+                            ChatProbe.noteFinish(mark.trim())
+                            if (activity.replySessionId == activity.currentSessionId) {
+                                val body = keep + mark
+                                contentIdx = activity.messages.size
+                                replyPartCount = 1
+                                activity.messages.add(MemoryDb.SessionMsg("assistant", body,
+                                    holder.thinkingSnapshot(), holder.toolsSnapshot(), holder.timelineSnapshot(),
+                                    System.currentTimeMillis()))
+                                MemoryKeeper.push("assistant", body, activity.replySessionId, activity.messages.size - 1)
+                                activity.currentSaved = false
+                                // 与正常完成同路径: 立即落库, 防进程被杀丢失停止现场
+                                activity.maybeSaveCurrent()
+                            }
+                        } else {
+                            // P2-2(2026-11-07): 中断时若已补偿执行产物写入, 明确告知用户产物已保存,
+                            // 不让"(已停止)"把用户等了几十秒的成果盖掉
+                            val salvaged = holder.toolsSnapshot().contains("产物已登记")
+                            // 零输出的上游超时: 写明"上游没给内容", 与用户手点停止区分, 便于判断是否重试
+                            val emptyText = when {
+                                reason == LocalEngine.CancelReason.STALL_TIMEOUT ->
+                                    if (salvaged) "(上游超时未响应；中断前生成的产物已保存)" else "(上游超时未响应，可重试)"
+                                salvaged -> "(已停止；中断前生成的产物已保存)"
+                                else -> "(已停止)"
+                            }
+                            holder.appendContent("\n" + emptyText)
+                            ChatProbe.noteFinish(emptyText)
+                        }
+                        LocalEngine.cancelRequested = false
+                        LocalEngine.cancelReason = LocalEngine.CancelReason.NONE
+                    } else {
+                        // 思考内容随回复一起持久化, 切回会话可恢复思考区
+                        // 竞态防护: 回调排队期间用户可能已切会话, 不能把回复写进新会话历史
+                        if (activity.replySessionId == activity.currentSessionId) {
+                            // 表情气泡已切除(2026-11-19): 回复统一单条落库; 仅剥除历史脏数据/模型残留的
+                            // [表情:名] 标记, 防止裸标记上屏
+                            val replyText = activity.sanitizeEmojiMarks(reply)
+                            replyPartCount = 1
+                            contentIdx = activity.messages.size
+                            val snap = Triple(holder.thinkingSnapshot(), holder.toolsSnapshot(), holder.timelineSnapshot())
+                            activity.messages.add(MemoryDb.SessionMsg("assistant", replyText, snap.first, snap.second, snap.third, System.currentTimeMillis()))
+                            MemoryKeeper.push("assistant", replyText, activity.replySessionId, activity.messages.size - 1)
+                            activity.currentSaved = false
+                            // 回复完成即时落库, 防止进程被杀丢失最后一条回复
+                            activity.maybeSaveCurrent()
+                            // 阶段2 知识库自动沉淀: 一轮(用户+AI)完整落库后异步触发, 开关关/失败均静默, 不阻塞聊天
+                            KnowledgeSinker.maybeSink(activity, activity.currentSessionId, activity.sessionBaseSeq, activity.messages, toolTrace.toList())
+                            // 兜底: 引擎重试后仍无正文时给出明确提示, 避免"思考了但没输出"静默空白
+                            // 仅在仍是原会话时追加, 防止切会话后提示写入新会话
+                            if (reply.isBlank()) activity.appendSys(activity.getString(R.string.ma_sys_no_reply))
+                        }
+                    }
+                    holder.finishContent()
+                    // 阶段4 增量落库: 正文首条写回 rendered(排版产物所见即所得, 与 finishTypeRender
+                    // 同一渲染路径), 防重启/重进二次渲染跳变; 取消(cancel)分支不落库不写回
+                    if (contentIdx >= 0 && !LocalEngine.cancelRequested) {
+                        val spanned = holder.renderedSnapshot()
+                        if (spanned != null && spanned.isNotBlank()) {
+                            try { activity.writeBackRendered((activity.sessionBaseSeq + contentIdx).toLong(), spanned as android.text.Spanned) }
+                            catch (e: Exception) { android.util.Log.w(activity.TAG, "silent writeback fail", e) }
+                        }
+                    }
+                    activity.activeAiHolder = null
+                    // 流式行收尾: 已完成回复内容已落库至 messages, 移除 Streaming 行并重建为静态 AI 行;
+                    // 不清理的话, 切模式/开会话全量重建时该行会被 buildRowsFromMessages 兜底再次塞回,
+                    // 表现为"切 Agent 串消息 / 切回聊天 AI 回复变两条"(重启进程 streamingRow 归零即恢复)
+                    val doneRow = session.detachStreaming()
+                    if (!LocalEngine.cancelRequested && doneRow != null) {
+                        activity.chatAdapter.remove(doneRow)
+                        // 流式行移除后重建为静态 AI 行(挂快照); 重建提交(布局稳定)后未上翻
+                        // 则统一精确贴底一次到位(09-25: 消除收尾帧中间态补偿造成的两段式抬升;
+                        // 键盘收起同样追底——用户复现场景 imeShown=false 时旧条件直接跳过)
+                        activity.buildRowsFromMessages(onCommitted = {
+                            android.util.Log.i("NyralIme", "onDone.rebuild scroll=${activity.scrollUserScrolled} itemCount=${activity.chatAdapter.itemCount} imeShown=${activity.imeShown}")
+                            // 2026-10-27: 收尾定位改为长短分流(scrollAnswerFinish): 短回复照旧贴底,
+                            // 长回复定位到回答开头, 不再无条件拽到末尾
+                            val firstAiIdx = (activity.chatAdapter.itemCount - replyPartCount).coerceIn(0, (activity.chatAdapter.itemCount - 1).coerceAtLeast(0))
+                            activity.scrollAnswerFinish(firstAiIdx)
+                        })
+                    }
+                    session.endRequest()
+                    TaskService.stop(activity)
+                    activity.updateInputMode()
+                    activity.stopBtn.visibility = View.GONE
+                    activity.stopBtn.isEnabled = true
+                    activity.stopBtn.alpha = 1f
+                }
+                activity.debugSseSink?.invoke("done", reply)
+                activity.debugChatDone?.invoke()
+            }
+            override fun onError(msg: String) {
+                LogStore.e(LogStore.MAIN, "错误: $msg")
+                ChatProbe.onError(msg)   // 缺陷2(2026-11-07): 错误文案进观测口, 回归可断言错误确实上屏
+                AITerminal.push("error", msg)
+                val human = ErrorText.humanize(msg)
+                uiScope.launch {
+                    if (!session.isCurrent(epoch)) return@launch
+                    drain(holder, epoch)   // 出错前排空缓冲, 已收到的增量不悬空
+                    activity.discardStreamingDraft()   // 2026-11-06: 出错不保留草稿, 避免半截 AI 行
+                    // 2026-11-08 缺陷修复: 断流/超时/5xx 时引擎已产出半截正文, 旧实现 showError 后直接移除
+                    // 流式行 —— 半截内容随行蒸发, 用户白等一场且无从续跑。改为与"停止保留现场"同一路径:
+                    // 有正文则落库+打〔已中断：原因〕标记, 错误卡只做补充说明; 真正零输出才只留错误卡。
+                    val keep = holder.contentSnapshot().trim()
+                    holder.showError()
+                    // 错误行收尾: 移除流式行, 温和错误卡(简述+详情+重试)取代原红字系统行
+                    // (卡片为独立临时行, 避免重建时流式行僵尸重复渲染)
+                    val errRow = session.detachStreaming()
+                    if (errRow != null) activity.chatAdapter.remove(errRow)
+                    if (keep.isNotEmpty()) {
+                        val mark = ErrorText.mark(human)
+                        ChatProbe.noteFinish(mark.trim())
+                        if (activity.replySessionId == activity.currentSessionId) {
+                            val body = keep + mark
+                            activity.messages.add(MemoryDb.SessionMsg("assistant", body,
+                                holder.thinkingSnapshot(), holder.toolsSnapshot(), holder.timelineSnapshot(),
+                                System.currentTimeMillis()))
+                            MemoryKeeper.push("assistant", body, activity.replySessionId, activity.messages.size - 1)
+                            activity.currentSaved = false
+                            activity.maybeSaveCurrent()   // 立即落库: 半截现场要能被切会话/杀进程后复看
+                            activity.buildRowsFromMessages { }
+                        }
+                    }
+                    activity.appendError(human, msg)
+                    LocalEngine.cancelRequested = false
+                    LocalEngine.cancelReason = LocalEngine.CancelReason.NONE
+                    session.endRequest()
+                    TaskService.stop(activity)
+                    activity.updateInputMode()
+                    activity.stopBtn.visibility = View.GONE
+                    activity.stopBtn.isEnabled = true
+                    activity.stopBtn.alpha = 1f
+                }
+                activity.debugSseSink?.invoke("error", msg)
+                activity.debugChatDone?.invoke()
+            }
+    }
+}
