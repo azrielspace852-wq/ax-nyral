@@ -1,3 +1,5 @@
+@file:Suppress("InvalidPackageDeclaration")
+
 package io.github.aixtin.nyral
 
 import android.content.Context
