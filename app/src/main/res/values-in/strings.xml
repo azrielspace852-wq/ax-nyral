@@ -243,4 +243,5 @@
 
     <!-- ========== Aksesibilitas ========== -->
     <string name="accessibility_service_label">Layanan Aksesibilitas Nyral</string>
+    <string name="accessibility_service_desc">Layanan ini membantu Nyral berinteraksi dengan aplikasi pihak ketiga untuk tujuan otomatisasi dan kontrol, sesuai dengan kebijakan privasi yang berlaku.</string>
 </resources>
