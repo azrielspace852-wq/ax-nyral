@@ -979,7 +979,6 @@ For everyday chat experience</string>
     <string name="settings_theme">Theme</string>
 
     <!-- ========== Appearance ========== -->
-    <string name="appr_25">Floating Terminal</string>
     <string name="dialog_cancel">Cancel</string>
     <string name="dialog_ok">OK</string>
     <string name="appr_24">Terminal disabled</string>
