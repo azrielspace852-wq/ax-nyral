@@ -979,13 +979,8 @@ For everyday chat experience</string>
     <string name="settings_theme">Theme</string>
 
     <!-- ========== Appearance ========== -->
-    <string name="appr_kb">Knowledge Base</string>
     <string name="settings_ask_user">Ask User</string>
     <string name="appr_25">Floating Terminal</string>
-    <string name="appr_39">Action Tracking</string>
-    <string name="appr_crash">Crash Report</string>
-    <string name="appr_kb_dialog_title">Knowledge Base Confirmation</string>
-    <string name="appr_kb_dialog_msg">Enable experimental knowledge base?</string>
     <string name="dialog_cancel">Cancel</string>
     <string name="dialog_ok">OK</string>
     <string name="appr_24">Terminal disabled</string>
